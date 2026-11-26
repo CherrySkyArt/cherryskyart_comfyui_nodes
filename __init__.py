@@ -25,11 +25,13 @@ from .stackable_rows import StackableRows
 from .ai_image_detect import AIImageDetect
 from .exif_spoof import ExifSpoof
 from .play_sound import PlaySoundOnFinish
+from .generation_timer import GenerationTimer
 from .load_txt_prompts import LoadTxtPrompts
 from .float_slider import FloatSlider
 from .save_nodes import SaveImageCherry, SaveVideoCherry
 from .get_by_index import GetByIndex
 from .interactive_crop import InteractiveCrop
+from .preview_on_click import PreviewImageOnClick
 # from .text_editor_minimax import TextEditorMinimax
 
 WEB_DIRECTORY = "./web"
@@ -38,7 +40,7 @@ WEB_DIRECTORY = "./web"
 class CherryExtension(ComfyExtension):
     @override
     async def get_node_list(self) -> list[type[io.ComfyNode]]:
-        return [AppendAnyToList, KJBboxToComfyBBox, MaskGrowPlus, ImageListToImageBatch, Remove1stImageOfBatch, DepthMeasure, LazySort, StringPlus, BoundingBoxUnpack, AlphaComposite, BoundingBoxExpand, MaskWhitePercent, PngInMemory, StackableRows, LongestString, AIImageDetect, ExifSpoof, PlaySoundOnFinish, LoadTxtPrompts, FloatSlider, SaveImageCherry, SaveVideoCherry, GetByIndex, InteractiveCrop]
+        return [AppendAnyToList, KJBboxToComfyBBox, MaskGrowPlus, ImageListToImageBatch, Remove1stImageOfBatch, DepthMeasure, LazySort, StringPlus, BoundingBoxUnpack, AlphaComposite, BoundingBoxExpand, MaskWhitePercent, PngInMemory, StackableRows, LongestString, AIImageDetect, ExifSpoof, PlaySoundOnFinish, GenerationTimer, LoadTxtPrompts, FloatSlider, SaveImageCherry, SaveVideoCherry, GetByIndex, InteractiveCrop, PreviewImageOnClick]
 
 async def comfy_entrypoint() -> CherryExtension:
     return CherryExtension()
